@@ -1,0 +1,78 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+model Airport {
+  code             String   @id // HAN, SGN, etc.
+  name             String
+  city             String
+  country          String
+  departingFlights Flight[] @relation("DepartureAirport")
+  arrivingFlights  Flight[] @relation("ArrivalAirport")
+}
+
+model Airline {
+  code    String   @id // VN, VJ, QH, VU
+  name    String
+  logoUrl String
+  flights Flight[]
+}
+
+model Flight {
+  id                   String          @id @default(uuid())
+  flightNumber         String
+  airlineCode          String
+  departureAirportCode String
+  arrivalAirportCode   String
+  departureTime        DateTime
+  arrivalTime          DateTime
+  priceBase            Float
+  priceTax             Float
+  seatsAvailable       Int
+  aircraftType         String
+
+  airline          Airline         @relation(fields: [airlineCode], references: [code])
+  departureAirport Airport         @relation("DepartureAirport", fields: [departureAirportCode], references: [code])
+  arrivalAirport   Airport         @relation("ArrivalAirport", fields: [arrivalAirportCode], references: [code])
+  bookingFlights   BookingFlight[]
+}
+
+model Booking {
+  id            String   @id @default(uuid())
+  pnrCode       String   @unique // 6-character PNR code: LY8899
+  customerName  String
+  customerPhone String
+  customerEmail String
+  status        String   // PENDING, CONFIRMED, CANCELLED
+  totalAmount   Float
+  createdAt     DateTime @default(now())
+
+  bookingFlights BookingFlight[]
+  passengers     Passenger[]
+}
+
+model BookingFlight {
+  id        String @id @default(uuid())
+  bookingId String
+  flightId  String
+  legType   String // OUTBOUND, INBOUND
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  flight  Flight  @relation(fields: [flightId], references: [id])
+}
+
+model Passenger {
+  id             String  @id @default(uuid())
+  bookingId      String
+  title          String  // MR, MRS, MS, MSTR, MISS
+  fullName       String  // NGUYEN VAN A
+  passengerType  String  // ADULT, CHILD, INFANT
+  identityNumber String? // CCCD / Passport
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}

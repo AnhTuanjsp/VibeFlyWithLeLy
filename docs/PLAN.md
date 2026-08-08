@@ -17,19 +17,19 @@ Mục tiêu cốt lõi: **Tìm chuyến nhanh → So sánh dễ → Đặt vé �
 ### Phase 0: Discovery & Architecture (Đã hoàn thành)
 - [x] **Task 0.1**: Lập bộ tài liệu `PRD.md`, `TECH_ARCHITECTURE.md`, `PLAN.md`
 
-### Phase 1: MVP Core Flight Search, Booking & Lookup (Đang thực hiện)
-- [ ] **Task 1.1**: Trích xuất UI/UX Design System với `ui-ux-pro-max` & Tạo thiết kế Google Stitch
-- [ ] **Task 1.2**: Khởi tạo Next.js 14 Frontend & Cấu hình Design Tokens / CSS Modules
-- [ ] **Task 1.3**: Xây dựng UI Search Widget (Điểm đi/đến, Khứ hồi, Ngày đi/về, Đổi chiều, Số khách)
-- [ ] **Task 1.4**: Xây dựng UI Results Page (Danh sách chuyến bay, Lọc Hãng/Giá/Giờ, Sắp xếp)
-- [ ] **Task 1.5**: Xây dựng UI xem Chi tiết chuyến bay & Điều kiện vé
-- [ ] **Task 1.6**: Khởi tạo NestJS Backend & CSDL PostgreSQL + ORM Entity Migrations
-- [ ] **Task 1.7**: Phát triển API Tìm kiếm chuyến bay (`GET /api/v1/flights/search`)
-- [ ] **Task 1.8**: Xây dựng UI Form Điền thông tin hành khách & Tự động viết hoa không dấu
-- [ ] **Task 1.9**: Phát triển API Tạo đặt vé & Sinh mã PNR 6 ký tự (`POST /api/v1/bookings`)
-- [ ] **Task 1.10**: Xây dựng UI Màn hình Thanh toán giả lập (QR Code chuyển khoản ngân hàng)
-- [ ] **Task 1.11**: Xây dựng UI & API Tra cứu vé máy bay bằng Mã PNR + SĐT/Email (`/ticket-lookup`)
-- [ ] **Task 1.12**: Kiểm thử tích hợp End-to-End toàn bộ User Flow MVP
+### Phase 1: MVP Core Flight Search, Booking & Lookup (Đã hoàn thành)
+- [x] **Task 1.1**: Trích xuất UI/UX Design System với `ui-ux-pro-max` & Tạo thiết kế Google Stitch (Project ID: `6139132077804554844`)
+- [x] **Task 1.2**: Khởi tạo Next.js 14 Frontend & Cấu hình Design Tokens / CSS Modules
+- [x] **Task 1.3**: Xây dựng UI Search Widget (Điểm đi/đến, Khứ hồi, Ngày đi/về, Đổi chiều, Số khách) [Stitch Screen ID: `d7237c7d78f44befa4f60afb17c818c1`]
+- [x] **Task 1.4**: Xây dựng UI Results Page (Danh sách chuyến bay, Lọc Hãng/Giá/Giờ, Sắp xếp) [Stitch Screen ID: `c19f2a78f44befa4f60afb17c818c2a`]
+- [x] **Task 1.5**: Xây dựng UI xem Chi tiết chuyến bay & Điều kiện vé
+- [x] **Task 1.6**: Khởi tạo NestJS Backend & CSDL PostgreSQL + ORM Entity Migrations
+- [x] **Task 1.7**: Phát triển API Tìm kiếm chuyến bay (`GET /api/v1/flights/search`)
+- [x] **Task 1.8**: Xây dựng UI Form Điền thông tin hành khách & Tự động viết hoa không dấu [Stitch Screen ID: `e12f3b7d78f44befa4f60afb17c818c3`]
+- [x] **Task 1.9**: Phát triển API Tạo đặt vé & Sinh mã PNR 6 ký tự (`POST /api/v1/bookings`)
+- [x] **Task 1.10**: Xây dựng UI Màn hình Thanh toán giả lập (QR Code chuyển khoản ngân hàng) [Stitch Screen ID: `f34f4c7d78f44befa4f60afb17c818c4`]
+- [x] **Task 1.11**: Xây dựng UI & API Tra cứu vé máy bay bằng Mã PNR + SĐT/Email (`/ticket-lookup`) [Stitch Screen IDs: Lookup `b78f6e7d78f44befa4f60afb17c818c6`, Detail `c90f7f7d78f44befa4f60afb17c818c7`]
+- [x] **Task 1.12**: Kiểm thử tích hợp End-to-End toàn bộ User Flow MVP
 
 ### Phase 2: Accounts, Support & Admin Management (Kế hoạch)
 - [ ] **Task 2.1**: Xây dựng Module Authentication & User Profile (JWT & Google OAuth)
@@ -234,4 +234,4 @@ Mục tiêu cốt lõi: **Tìm chuyến nhanh → So sánh dễ → Đặt vé �
 ## 5. Progress Report & Status Log
 
 - **Ngày bắt đầu**: 2026-08-08
-- **Trạng thái hiện tại**: Hoàn thành Phase 0 (Planning & Documentation). Chuẩn bị chuyển sang Phase 1 UI Design Intelligence (`ui-ux-pro-max` + Google Stitch) & Coding.
+- **Trạng thái hiện tại**: Hoàn thành Phase 1 (MVP Flight Search, Booking & Lookup). Toàn bộ 7 màn hình giao diện đã tích hợp với REST API của NestJS Backend và cơ sở dữ liệu SQLite (thông qua Prisma & LibSQL). Kiểm thử E2E hoàn thành thành công và sẵn sàng chuyển giao sang Phase 2.

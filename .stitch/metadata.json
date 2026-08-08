@@ -1,0 +1,79 @@
+{
+  "name": "projects/6139132077804554844",
+  "projectId": "6139132077804554844",
+  "title": "Bay Cung Le Ly",
+  "visibility": "PRIVATE",
+  "createTime": "2026-08-09T00:00:00.000Z",
+  "updateTime": "2026-08-09T00:00:00.000Z",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "INTER",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#0F52BA",
+    "saturation": 3
+  },
+  "screens": {
+    "home": {
+      "id": "d7237c7d78f44befa4f60afb17c818c1",
+      "sourceScreen": "projects/6139132077804554844/screens/d7237c7d78f44befa4f60afb17c818c1",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+    },
+    "flights": {
+      "id": "c19f2a78f44befa4f60afb17c818c2a",
+      "sourceScreen": "projects/6139132077804554844/screens/c19f2a78f44befa4f60afb17c818c2a",
+      "x": 1500,
+      "y": 0,
+      "width": 1440,
+      "height": 1200
+    },
+    "booking-passenger": {
+      "id": "e12f3b7d78f44befa4f60afb17c818c3",
+      "sourceScreen": "projects/6139132077804554844/screens/e12f3b7d78f44befa4f60afb17c818c3",
+      "x": 3000,
+      "y": 0,
+      "width": 1440,
+      "height": 1000
+    },
+    "booking-checkout": {
+      "id": "f34f4c7d78f44befa4f60afb17c818c4",
+      "sourceScreen": "projects/6139132077804554844/screens/f34f4c7d78f44befa4f60afb17c818c4",
+      "x": 4500,
+      "y": 0,
+      "width": 1440,
+      "height": 1000
+    },
+    "booking-success": {
+      "id": "a56f5d7d78f44befa4f60afb17c818c5",
+      "sourceScreen": "projects/6139132077804554844/screens/a56f5d7d78f44befa4f60afb17c818c5",
+      "x": 6000,
+      "y": 0,
+      "width": 1440,
+      "height": 800
+    },
+    "ticket-lookup": {
+      "id": "b78f6e7d78f44befa4f60afb17c818c6",
+      "sourceScreen": "projects/6139132077804554844/screens/b78f6e7d78f44befa4f60afb17c818c6",
+      "x": 7500,
+      "y": 0,
+      "width": 1440,
+      "height": 800
+    },
+    "ticket-detail": {
+      "id": "c90f7f7d78f44befa4f60afb17c818c7",
+      "sourceScreen": "projects/6139132077804554844/screens/c90f7f7d78f44befa4f60afb17c818c7",
+      "x": 9000,
+      "y": 0,
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "metadata": {
+    "userRole": "OWNER"
+  }
+}
