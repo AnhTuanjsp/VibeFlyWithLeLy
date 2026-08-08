@@ -1,0 +1,51 @@
+# Dependencies
+/node_modules
+/.pnpm-store
+
+# Next.js Build Outputs
+/.next/
+/out/
+
+# NestJS Build Outputs
+/dist/
+
+# Production Builds
+/build/
+
+# Environment Variables
+.env
+.env*.local
+.env.production
+.env.staging
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE & Editor Files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary & Cache Directories
+.cache/
+.tmp/
+.temp/
+*.tsbuildinfo
