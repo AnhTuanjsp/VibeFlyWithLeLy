@@ -8,4 +8,5 @@ export declare class SeedService implements OnModuleInit {
     private seedAirports;
     private seedAirlines;
     private seedFlights;
+    private seedUsers;
 }

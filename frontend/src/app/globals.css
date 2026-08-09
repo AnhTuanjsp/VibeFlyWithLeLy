@@ -92,9 +92,10 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
+  padding: 9px 18px;
   border-radius: var(--radius-md);
   font-weight: 600;
+  font-size: 14px;
   border: none;
   cursor: pointer;
   transition: all var(--transition-normal);
@@ -140,7 +141,8 @@ button, input, select, textarea {
 .btn-text {
   background: transparent;
   color: var(--color-primary);
-  padding: 8px 16px;
+  padding: 6px 12px;
+  font-size: 14px;
 }
 
 .btn-text:hover:not(:disabled) {
@@ -178,10 +180,10 @@ button, input, select, textarea {
 
 .input {
   width: 100%;
-  padding: 12px 16px;
+  padding: 8px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  font-size: 16px;
+  font-size: 14px;
   background: var(--color-white);
   color: var(--color-text-dark);
   transition: all var(--transition-fast);

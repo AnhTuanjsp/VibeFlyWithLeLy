@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import ClientHeader from "./ClientHeader";
 
 /* Stitch Project ID: 6139132077804554844 */
 
@@ -17,54 +18,9 @@ export default function RootLayout({
   return (
     <html lang="vi">
       <body className="min-h-screen flex flex-col">
-        {/* Navigation Bar */}
-        <header style={{
-          background: 'var(--color-primary)',
-          color: 'var(--color-white)',
-          padding: 'var(--space-md) 0',
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          boxShadow: 'var(--shadow-md)'
-        }}>
-          <div className="container" style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}>
-            <a href="/" style={{
-              fontSize: '24px',
-              fontWeight: '800',
-              letterSpacing: '-0.03em',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 'var(--space-sm)',
-              color: 'var(--color-white)',
-              cursor: 'pointer'
-            }}>
-              <span>✈️</span> Bay Cùng Lê Ly
-            </a>
-            
-            <nav style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 'var(--space-lg)'
-            }}>
-              <a href="/" className="cursor-pointer" style={{ fontWeight: 500, opacity: 0.9 }}>Tìm chuyến bay</a>
-              <a href="/ticket-lookup" className="cursor-pointer" style={{ fontWeight: 500, opacity: 0.9 }}>Tra cứu vé</a>
-              <div style={{
-                background: 'var(--color-cta)',
-                padding: '6px 16px',
-                borderRadius: 'var(--radius-full)',
-                fontWeight: '700',
-                fontSize: '14px',
-                boxShadow: 'var(--shadow-sm)'
-              }}>
-                Hotline: 1900 1234
-              </div>
-            </nav>
-          </div>
-        </header>
+        {/* Responsive, Reactive Client Navigation Header */}
+        <ClientHeader />
+
 
         {/* Main Content */}
         <main style={{ flex: 1, padding: 'var(--space-xl) 0' }}>

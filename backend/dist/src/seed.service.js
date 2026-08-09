@@ -13,6 +13,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SeedService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("./prisma.service");
+const hash_utils_1 = require("./hash.utils");
 let SeedService = SeedService_1 = class SeedService {
     prisma;
     logger = new common_1.Logger(SeedService_1.name);
@@ -23,6 +24,7 @@ let SeedService = SeedService_1 = class SeedService {
         await this.seedAirports();
         await this.seedAirlines();
         await this.seedFlights();
+        await this.seedUsers();
     }
     async seedAirports() {
         const count = await this.prisma.airport.count();
@@ -107,6 +109,31 @@ let SeedService = SeedService_1 = class SeedService {
         }
         const totalCreated = await this.prisma.flight.count();
         this.logger.log(`Flights seeded successfully. Total flights: ${totalCreated}`);
+    }
+    async seedUsers() {
+        const count = await this.prisma.user.count();
+        if (count > 0)
+            return;
+        this.logger.log('Seeding users...');
+        const adminPasswordHash = (0, hash_utils_1.hashPassword)('adminpassword');
+        const customerPasswordHash = (0, hash_utils_1.hashPassword)('customerpassword');
+        await this.prisma.user.createMany({
+            data: [
+                {
+                    email: 'admin@baycunglely.vn',
+                    name: 'Quản trị viên Lê Ly',
+                    password: adminPasswordHash,
+                    role: 'ADMIN',
+                },
+                {
+                    email: 'khachhang@gmail.com',
+                    name: 'Khách Hàng Thân Thiết',
+                    password: customerPasswordHash,
+                    role: 'CUSTOMER',
+                },
+            ],
+        });
+        this.logger.log('Users seeded successfully.');
     }
 };
 exports.SeedService = SeedService;

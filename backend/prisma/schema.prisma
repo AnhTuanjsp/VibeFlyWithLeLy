@@ -51,9 +51,11 @@ model Booking {
   status        String   // PENDING, CONFIRMED, CANCELLED
   totalAmount   Float
   createdAt     DateTime @default(now())
+  userId        String?
 
   bookingFlights BookingFlight[]
   passengers     Passenger[]
+  user          User?    @relation(fields: [userId], references: [id])
 }
 
 model BookingFlight {
@@ -76,3 +78,47 @@ model Passenger {
 
   booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
 }
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String?  // Nullable if logged in with OAuth (simulated Google login)
+  name      String
+  role      String   @default("CUSTOMER") // CUSTOMER, ADMIN
+  createdAt DateTime @default(now())
+
+  bookings  Booking[]
+}
+
+model SupportTicket {
+  id        String   @id @default(uuid())
+  userId    String?
+  name      String
+  email     String
+  phone     String
+  subject   String
+  message   String
+  status    String   @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED
+  createdAt DateTime @default(now())
+
+  replies   TicketReply[]
+}
+
+model TicketReply {
+  id        String   @id @default(uuid())
+  ticketId  String
+  sender    String   // USER, ADMIN
+  message   String
+  createdAt DateTime @default(now())
+
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+model EmailLog {
+  id        String   @id @default(uuid())
+  to        String
+  subject   String
+  body      String   // HTML body content
+  sentAt    DateTime @default(now())
+}
+

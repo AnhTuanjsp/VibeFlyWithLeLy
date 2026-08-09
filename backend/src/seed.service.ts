@@ -1,5 +1,6 @@
 import { Injectable, OnModuleInit, Logger } from '@nestjs/common';
 import { PrismaService } from './prisma.service';
+import { hashPassword } from './hash.utils';
 
 @Injectable()
 export class SeedService implements OnModuleInit {
@@ -11,6 +12,7 @@ export class SeedService implements OnModuleInit {
     await this.seedAirports();
     await this.seedAirlines();
     await this.seedFlights();
+    await this.seedUsers();
   }
 
   private async seedAirports() {
@@ -122,5 +124,32 @@ export class SeedService implements OnModuleInit {
 
     const totalCreated = await this.prisma.flight.count();
     this.logger.log(`Flights seeded successfully. Total flights: ${totalCreated}`);
+  }
+
+  private async seedUsers() {
+    const count = await this.prisma.user.count();
+    if (count > 0) return;
+
+    this.logger.log('Seeding users...');
+    const adminPasswordHash = hashPassword('adminpassword');
+    const customerPasswordHash = hashPassword('customerpassword');
+
+    await this.prisma.user.createMany({
+      data: [
+        {
+          email: 'admin@baycunglely.vn',
+          name: 'Quản trị viên Lê Ly',
+          password: adminPasswordHash,
+          role: 'ADMIN',
+        },
+        {
+          email: 'khachhang@gmail.com',
+          name: 'Khách Hàng Thân Thiết',
+          password: customerPasswordHash,
+          role: 'CUSTOMER',
+        },
+      ],
+    });
+    this.logger.log('Users seeded successfully.');
   }
 }

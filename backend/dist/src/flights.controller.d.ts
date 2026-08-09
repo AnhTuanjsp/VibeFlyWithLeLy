@@ -3,8 +3,8 @@ export declare class FlightsController {
     private prisma;
     constructor(prisma: PrismaService);
     getAirports(search?: string): Promise<{
-        code: string;
         name: string;
+        code: string;
         city: string;
         country: string;
     }[]>;

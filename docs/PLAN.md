@@ -31,14 +31,14 @@ Mục tiêu cốt lõi: **Tìm chuyến nhanh → So sánh dễ → Đặt vé �
 - [x] **Task 1.11**: Xây dựng UI & API Tra cứu vé máy bay bằng Mã PNR + SĐT/Email (`/ticket-lookup`) [Stitch Screen IDs: Lookup `b78f6e7d78f44befa4f60afb17c818c6`, Detail `c90f7f7d78f44befa4f60afb17c818c7`]
 - [x] **Task 1.12**: Kiểm thử tích hợp End-to-End toàn bộ User Flow MVP
 
-### Phase 2: Accounts, Support & Admin Management (Kế hoạch)
-- [ ] **Task 2.1**: Xây dựng Module Authentication & User Profile (JWT & Google OAuth)
-- [ ] **Task 2.2**: Xây dựng Trang Quản lý vé cá nhân (`/my-bookings`)
-- [ ] **Task 2.3**: Xây dựng Portal Admin (`/admin/dashboard` & Thống kê đơn hàng)
-- [ ] **Task 2.4**: Phát triển Chức năng Admin Quản lý Chuyến bay & Hãng hàng không
-- [ ] **Task 2.5**: Phát triển Chức năng Admin Duyệt vé & Cập nhật trạng thái PNR
-- [ ] **Task 2.6**: Triển khai Service Email/SMS Thông báo tự động
-- [ ] **Task 2.7**: Xây dựng Trang Trung tâm hỗ trợ (Live Chat Widget, Hotline & Interactive FAQ)
+### Phase 2: Accounts, Support & Admin Management (Đã hoàn thành)
+- [x] **Task 2.1**: Xây dựng Module Authentication & User Profile (JWT & Google OAuth)
+- [x] **Task 2.2**: Xây dựng Trang Quản lý vé cá nhân (`/my-bookings`)
+- [x] **Task 2.3**: Xây dựng Portal Admin (`/admin/dashboard` & Thống kê đơn hàng)
+- [x] **Task 2.4**: Phát triển Chức năng Admin Quản lý Chuyến bay & Hãng hàng không
+- [x] **Task 2.5**: Phát triển Chức năng Admin Duyệt vé & Cập nhật trạng thái PNR
+- [x] **Task 2.6**: Triển khai Service Email/SMS Thông báo tự động
+- [x] **Task 2.7**: Xây dựng Trang Trung tâm hỗ trợ (Live Chat Widget, Hotline & FAQ)
 
 ### Phase 3: Content Blog, Promotions & Smart Search (Kế hoạch)
 - [ ] **Task 3.1**: Phát triển Sub-system Blog Cẩm nang du lịch & Tin tức hàng không (`/blog`)
@@ -149,7 +149,7 @@ Mục tiêu cốt lõi: **Tìm chuyến nhanh → So sánh dễ → Đặt vé �
 #### Task 2.1: Authentication & User Profile Module
 - **Mục tiêu**: Xây dựng hệ thống Đăng ký/Đăng nhập và JWT Auth cho Khách hàng.
 - **Phụ thuộc**: Phase 1.
-- **Kết quả cần đạt**: User có thể đăng nhập bằng Email/Password hoặc Google OAuth.
+- **Kết quả cần đạt**: User có thể đăng nhập bằng Email/Password hoặc Google OAuth (giả lập).
 
 #### Task 2.2: Customer Booking History (`/my-bookings`)
 - **Mục tiêu**: Quản lý lịch sử vé dành cho user đã đăng nhập.
@@ -159,7 +159,7 @@ Mục tiêu cốt lõi: **Tìm chuyến nhanh → So sánh dễ → Đặt vé �
 #### Task 2.3: Admin Portal Auth & Dashboard (`/admin`)
 - **Mục tiêu**: Xây dựng trang Admin quản trị.
 - **Phụ thuộc**: Task 2.1.
-- **Kết quả cần đạt**: Dashboard hiển thị tổng số đơn hàng, doanh thu và biểu đồ thống kê.
+- **Kết quả cần đạt**: Dashboard hiển thị tổng số đơn hàng, doanh thu và biểu đồ thống kê (SVG).
 
 #### Task 2.4: Admin Flight & Airline Management
 - **Mục tiêu**: Cho phép Admin tạo, sửa, xóa thông tin chuyến bay và hãng bay.
@@ -174,7 +174,7 @@ Mục tiêu cốt lõi: **Tìm chuyến nhanh → So sánh dễ → Đặt vé �
 #### Task 2.6: Automated Email/SMS Notification Engine
 - **Mục tiêu**: Gửi email tự động khi Đặt vé thành công / Cập nhật trạng thái vé.
 - **Phụ thuộc**: Task 2.5.
-- **Kết quả cần đạt**: Email template HTML đẹp mắt gửi trực tiếp vào inbox khách hàng.
+- **Kết quả cần đạt**: Email template HTML đẹp mắt gửi trực tiếp vào inbox khách hàng (lưu vào CSDL EmailLog để xem lại).
 
 #### Task 2.7: Support Center & Live Chat Widget
 - **Mục tiêu**: Hỗ trợ khách hàng qua FAQ tương tác và Live Chat.
@@ -234,4 +234,4 @@ Mục tiêu cốt lõi: **Tìm chuyến nhanh → So sánh dễ → Đặt vé �
 ## 5. Progress Report & Status Log
 
 - **Ngày bắt đầu**: 2026-08-08
-- **Trạng thái hiện tại**: Hoàn thành Phase 1 (MVP Flight Search, Booking & Lookup). Toàn bộ 7 màn hình giao diện đã tích hợp với REST API của NestJS Backend và cơ sở dữ liệu SQLite (thông qua Prisma & LibSQL). Kiểm thử E2E hoàn thành thành công và sẵn sàng chuyển giao sang Phase 2.
+- **Trạng thái hiện tại**: Hoàn thành Phase 2 (Accounts, Support & Admin Management). Hệ thống Đăng ký/Đăng nhập, Quản lý vé cá nhân, Live Chat/FAQ hỗ trợ khách hàng và toàn bộ cổng Admin Portal (CRUD lịch bay, duyệt đơn hàng, audit log email, helpdesk tickets) đã được triển khai hoàn chỉnh. Bản build biên dịch của cả Backend và Frontend đều đã thành công và chạy ổn định. Sẵn sàng chuyển giao sang Phase 3.

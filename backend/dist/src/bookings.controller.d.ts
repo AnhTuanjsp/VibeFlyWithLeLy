@@ -15,6 +15,7 @@ interface CreateBookingDto {
     cabinClass: string;
     totalAmount: number;
     passengers: PassengerDto[];
+    userId?: string | null;
 }
 export declare class BookingsController {
     private prisma;
@@ -26,7 +27,7 @@ export declare class BookingsController {
         totalAmount: number;
         customerName: string;
     }>;
-    lookupBooking(pnr: string, contact: string): Promise<{
+    getMyBookings(req: any): Promise<{
         id: string;
         pnrCode: string;
         customerName: string;
@@ -37,19 +38,19 @@ export declare class BookingsController {
         createdAt: Date;
         outboundFlight: ({
             airline: {
-                code: string;
                 name: string;
+                code: string;
                 logoUrl: string;
             };
             departureAirport: {
-                code: string;
                 name: string;
+                code: string;
                 city: string;
                 country: string;
             };
             arrivalAirport: {
-                code: string;
                 name: string;
+                code: string;
                 city: string;
                 country: string;
             };
@@ -68,19 +69,19 @@ export declare class BookingsController {
         }) | null;
         inboundFlight: ({
             airline: {
-                code: string;
                 name: string;
+                code: string;
                 logoUrl: string;
             };
             departureAirport: {
-                code: string;
                 name: string;
+                code: string;
                 city: string;
                 country: string;
             };
             arrivalAirport: {
-                code: string;
                 name: string;
+                code: string;
                 city: string;
                 country: string;
             };
@@ -99,11 +100,91 @@ export declare class BookingsController {
         }) | null;
         passengers: {
             id: string;
+            bookingId: string;
             title: string;
             fullName: string;
             passengerType: string;
             identityNumber: string | null;
+        }[];
+    }[]>;
+    lookupBooking(pnr: string, contact: string): Promise<{
+        id: string;
+        pnrCode: string;
+        customerName: string;
+        customerPhone: string;
+        customerEmail: string;
+        status: string;
+        totalAmount: number;
+        createdAt: Date;
+        outboundFlight: ({
+            airline: {
+                name: string;
+                code: string;
+                logoUrl: string;
+            };
+            departureAirport: {
+                name: string;
+                code: string;
+                city: string;
+                country: string;
+            };
+            arrivalAirport: {
+                name: string;
+                code: string;
+                city: string;
+                country: string;
+            };
+        } & {
+            id: string;
+            flightNumber: string;
+            airlineCode: string;
+            departureAirportCode: string;
+            arrivalAirportCode: string;
+            departureTime: Date;
+            arrivalTime: Date;
+            priceBase: number;
+            priceTax: number;
+            seatsAvailable: number;
+            aircraftType: string;
+        }) | null;
+        inboundFlight: ({
+            airline: {
+                name: string;
+                code: string;
+                logoUrl: string;
+            };
+            departureAirport: {
+                name: string;
+                code: string;
+                city: string;
+                country: string;
+            };
+            arrivalAirport: {
+                name: string;
+                code: string;
+                city: string;
+                country: string;
+            };
+        } & {
+            id: string;
+            flightNumber: string;
+            airlineCode: string;
+            departureAirportCode: string;
+            arrivalAirportCode: string;
+            departureTime: Date;
+            arrivalTime: Date;
+            priceBase: number;
+            priceTax: number;
+            seatsAvailable: number;
+            aircraftType: string;
+        }) | null;
+        passengers: {
+            id: string;
             bookingId: string;
+            title: string;
+            fullName: string;
+            passengerType: string;
+            identityNumber: string | null;
         }[];
     }>;
     private generateUniquePnr;
